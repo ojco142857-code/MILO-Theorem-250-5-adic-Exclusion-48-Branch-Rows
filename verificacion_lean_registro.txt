@@ -1,0 +1,24 @@
+=== TEOREMA #250 DE MILO — CERTIFICADO 5-ADICO DE LAS 48 FILAS DE RAMAS BR/AI EN L = 5^a * 17 * 661 (branch_row_ok) ===
+LEAN_VERSION: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+MATHLIB_REV: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+SORRY_PURO: 0
+SORRY_VERIFICADO: 0
+NATIVE_DECIDE_TOTAL: /tmp/build_teorema250/Teorema250CertificadoFilasRamas5a17661.lean:0
+/tmp/build_teorema250/Teorema250CertificadoFilasRamas5a17661Verificado.lean:0
+=== PASO 1: COMPILACION SERIAL EXTRACTO PURO (LEAN_NUM_THREADS=1, -j 1) ===
+'MILO.CierreFamilia_5a_17_661.Bloque2.branch_row_ok' depends on axioms: [propext, Quot.sound]
+EXIT_CODE_PURO: 0
+=== PASO 2: COMPILACION SERIAL OBJETIVO VERIFICADO (LEAN_NUM_THREADS=1, -j 1) ===
+'MILO.CierreFamilia_5a_17_661.Bloque2.branch_row_ok' depends on axioms: [propext, Quot.sound]
+'MILO.CierreFamilia_5a_17_661.Bloque2.cobertura_y_conteo_48_filas_ramas_250' depends on axioms: [propext]
+'MILO.CierreFamilia_5a_17_661.Bloque2.puente_ortogonalidad_y_exclusion_infinita_250' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.CierreFamilia_5a_17_661.Bloque2.necesidad_hipotesis_y_obstruccion_625_250' depends on axioms: [propext,
+ Quot.sound]
+'MILO.CierreFamilia_5a_17_661.Bloque2.testigos_representativos_6_bloques_250' depends on axioms: [propext]
+'MILO.CierreFamilia_5a_17_661.Bloque2.teorema_250_maestro_certificado_filas_ramas_5a_17_661' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT_CODE_VERIFICADO: 0
+LEAN_ACTIVOS_FIN: 0

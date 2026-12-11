@@ -1,0 +1,48 @@
+================================================================================
+VERIFICACION FINAL FORMAL EN LEAN 4.36.0 + MATHLIB
+TEOREMA #250 DE MILO — CERTIFICADO 5-ADICO DE LAS 48 FILAS DE RAMAS BR/AI EN L = 5^a * 17 * 661
+================================================================================
+
+Proyecto: MILO (Cuadrados Magicos de Cuadrados Perfectos 3x3, +z^2 > 0)
+Autor: Guillermo Antonio Rojas Aviles (MILO, Honda, Tolima, Colombia)
+Fecha local (Honda, Tolima): 2026-12-11
+Teorema fuente: #250 (branch_row_ok)
+Ubicacion interna: FORMAL_N3/Codigo01_MILO661_Bloque2_C34_Coeficientes_Ramas.lean, lineas 220-228 (Codigo #1, Bloque 2, N3)
+
+Paquete Lake: «Teorema250CertificadoFilasRamas5a17661»
+Toolchain: leanprover/lean4:v4.36.0
+Mathlib rev fijada (lakefile.lean y lake-manifest.json): fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+
+Modulos compilados en serie (LEAN_NUM_THREADS=1, lean -j 1):
+  1. Teorema250CertificadoFilasRamas5a17661.lean           -> EXIT_CODE = 0
+  2. Teorema250CertificadoFilasRamas5a17661Verificado.lean -> EXIT_CODE = 0
+
+Control de integridad:
+  - SORRY_COUNT: 0
+  - SORRYAX_COUNT: 0
+  - NATIVE_DECIDE_COUNT: 0
+  - LEAN_ACTIVOS_FIN: 0
+  - Verificacion independiente en aritmetica exacta (48/48 filas): 0 errores
+
+Auditoria #print axioms (6/6 declaraciones exclusivamente sobre axiomas estandar):
+  1. MILO.CierreFamilia_5a_17_661.Bloque2.branch_row_ok
+       -> [propext, Quot.sound]
+  2. MILO.CierreFamilia_5a_17_661.Bloque2.cobertura_y_conteo_48_filas_ramas_250
+       -> [propext]
+  3. MILO.CierreFamilia_5a_17_661.Bloque2.puente_ortogonalidad_y_exclusion_infinita_250
+       -> [propext, Classical.choice, Quot.sound]
+  4. MILO.CierreFamilia_5a_17_661.Bloque2.necesidad_hipotesis_y_obstruccion_625_250
+       -> [propext, Quot.sound]
+  5. MILO.CierreFamilia_5a_17_661.Bloque2.testigos_representativos_6_bloques_250
+       -> [propext]
+  6. MILO.CierreFamilia_5a_17_661.Bloque2.teorema_250_maestro_certificado_filas_ramas_5a_17_661
+       -> [propext, Classical.choice, Quot.sound]
+
+Alcance honesto:
+  Certifica incondicionalmente el Teorema #250 y la exclusion infinita de las
+  48 filas de ramas BR/AI en la familia L = 5^a * 17 * 661 (a >= 1) dentro de N3.
+  El cierre global de N3 y el problema general 9/9 (omega(E) >= 4) permanecen
+  explicitamente abiertos.
+
+DICTAMEN: VERIFICADO Y APROBADO (EXIT_CODE = 0, 0 sorry, 0 sorryAx).
+================================================================================

@@ -1,0 +1,133 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\setlength{\textwidth}{163mm}
+\setlength{\oddsidemargin}{-1.9mm}
+\setlength{\topmargin}{-15mm}
+\setlength{\textheight}{247mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\tablename}{Tabla}
+
+\title{\textbf{Demostración completa y autocontenida del Teorema \#250 de MILO}\\[4pt]
+\large Certificado 5-ádico de las 48 filas de ramas BR/AI en la familia $L = 5^a \cdot 17 \cdot 661$ (\texttt{branch\_row\_ok})}
+\author{Guillermo Antonio Rojas Avilés\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+\date{11 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\section{Introducción y alcance del resultado}
+
+Este documento desarrolla la demostración completa, paso a paso y sin omisiones, del \textbf{Teorema \#250} del Índice Maestro de MILO (\texttt{branch\_row\_ok}), localizado en \texttt{FORMAL\_N3/Codigo01\_MILO661\_Bloque2\_C34\_Coeficientes\_Ramas.lean} (líneas 220--228, Código~\#1, Bloque~2), dentro del Nivel~3 ($N_3$: centros triprimos $E = p^{2a} q^{2b} r^{2c}$) del problema $9/9$ de cuadrados mágicos $3\times 3$ en el dominio estrictamente positivo ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, ocho sumas mágicas iguales a $3E$, nueve entradas distintas y primitivas).
+
+\medskip
+\noindent\textbf{Enunciado completo del Teorema \#250 (\texttt{branch\_row\_ok}).}
+\emph{Sean $q_{\mathrm{Exact}} = (1, 4)^4$, $r_{\mathrm{Exact}} = (6, 25)^4$ en la ley de multiplicación gaussiana $(a,b)(c,d) = (ac - bd,\; ad + bc)$, y $N = 17^2 \cdot 661^2 = 126\,270\,169$. Para todo bloque $(ch, \mathrm{isAI}) \in \mathrm{branchCases}$ (los 6 pares $(5,\mathrm{false})$, $(5,\mathrm{true})$, $(17,\mathrm{false})$, $(17,\mathrm{true})$, $(661,\mathrm{false})$, $(661,\mathrm{true})$) y toda fila $ab \in \mathrm{branchRows}(ch, \mathrm{isAI})$, sea $g = \gcd(ab_1, ab_2)$ y $(u, v) = (ab_1/g,\; ab_2/g)$. Entonces:}
+\[
+  g \neq 0 \;\land\; ab_1 = g u \;\land\; ab_2 = g v \;\land\; \gcd(u, v) = 1 \;\land\; (u^2 + v^2) \bmod 625 \neq 0.
+\]
+
+\medskip
+\noindent\textbf{Motores estructurales desarrollados en este paquete:}
+\begin{enumerate}
+  \item \textbf{Motor 1 (Cobertura de 48 filas y normas gaussianas base):} cardinalidad exacta $6 \times 8 = 48$ y cálculo exacto de $q_{\mathrm{Exact}}$, $r_{\mathrm{Exact}}$, sus normas $17^4, 661^4$ y $N$.
+  \item \textbf{Motor 2 (Puente de ortogonalidad primitiva y exclusión infinita $\forall a \ge 1$):} prueba algebraica de $X^2 + Y^2 = u^2 + v^2$ bajo $u X + v Y = 0$ y contradicción con $625 \mid 5^{4a}$.
+  \item \textbf{Motor 3 (Necesidad de hipótesis y auditoría 5-libre):} contraejemplos explícitos para $a = 0$ y para $\gcd(X, Y) > 1$, junto con la verificación $n \not\equiv 0 \pmod 5$ sobre los 11 valores de \texttt{branchFreeValues}.
+  \item \textbf{Motor 4 (Testigos representativos de los 6 bloques):} verificación explícita de $(u, v)$ y de $(u^2 + v^2) \bmod 625$ en cada uno de los seis bloques.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Delimitación honesta del alcance.}
+Esta demostración certifica incondicionalmente el Teorema~\#250 y la exclusión de las 48 filas de ramas BR/AI en la familia infinita $L = 5^a \cdot 17 \cdot 661$ ($a \ge 1$). Permanecen explícitamente abiertos el cierre global de $N_3$ (frentes en $c = 1$ y residuos de $c = 2$ fuera de $G^2 < P$) y el problema general $9/9$ para $\omega(E) \ge 4$.
+
+\section{Paso 1: Cálculo exacto de los bloques gaussianos y cobertura de las 48 filas (Motor 1)}
+
+En el anillo $\mathbb{Z}[i]$ (identificado con $\mathbb{Z} \times \mathbb{Z}$), la potenciación de $1 + 4i$ (norma $1^2 + 4^2 = 17$) da:
+\begin{align*}
+  (1 + 4i)^2 &= (1 - 16) + 8i = -15 + 8i, \\
+  q_{\mathrm{Exact}} = (1 + 4i)^4 &= (225 - 64) - 240i = 161 - 240i.
+\end{align*}
+Su norma exacta es $161^2 + (-240)^2 = 25\,921 + 57\,600 = 83\,521 = 17^4$. Análogamente, para $6 + 25i$ (norma $6^2 + 25^2 = 36 + 625 = 661$):
+\begin{align*}
+  (6 + 25i)^2 &= (36 - 625) + 300i = -589 + 300i, \\
+  r_{\mathrm{Exact}} = (6 + 25i)^4 &= (346\,921 - 90\,000) - 353\,400i = 256\,921 - 353\,400i,
+\end{align*}
+con norma $256\,921^2 + (-353\,400)^2 = 190\,899\,960\,241 = 661^4$, y $N = 17^2 \cdot 661^2 = 289 \cdot 436\,921 = 126\,270\,169$.
+
+Para cada uno de los seis bloques $(ch, \mathrm{isAI}) \in \mathrm{branchCases}$:
+\begin{itemize}
+  \item Hay 2 opciones para $e \in \{\mathrm{false}, \mathrm{true}\}$ (conjugación del primer factor),
+  \item 2 opciones para $f \in \{\mathrm{false}, \mathrm{true}\}$ (conjugación del segundo factor),
+  \item 2 opciones para $sg \in \{1, -1\}$ (signo del desplazamiento $-sg \cdot N$).
+\end{itemize}
+Por consiguiente, cada bloque produce exactamente $2 \times 2 \times 2 = 8$ filas, y el conjunto completo cubre exactamente $6 \times 8 = 48$ filas sin omisiones.
+
+\section{Paso 2: Demostración del Teorema \#250 (\texttt{branch\_row\_ok})}
+
+Para cada bloque $(ch, \mathrm{isAI}) \in \mathrm{branchCases}$ se evalúa el predicado booleano \texttt{branchCaseOK ch isAI}, que comprueba sobre las 8 filas de \texttt{branchRows ch isAI}:
+\begin{enumerate}
+  \item $g = \gcd(ab_1, ab_2) \neq 0$,
+  \item $ab_1 = g \cdot (ab_1 / g)$ y $ab_2 = g \cdot (ab_2 / g)$,
+  \item $\gcd(u, v) = 1$,
+  \item $(u^2 + v^2) \bmod 625 \neq 0$,
+  \item la parte libre de factores $5$ de $|u^2 + v^2|$ pertenece a la lista explícita \texttt{branchFreeValues ch isAI}.
+\end{enumerate}
+La verificación se descompone en seis certificados modulares independientes de 8 filas cada uno (\texttt{branch\_5\_false}, \texttt{branch\_5\_true}, \texttt{branch\_17\_false}, \texttt{branch\_17\_true}, \texttt{branch\_661\_false}, \texttt{branch\_661\_true}), todos reducidos a \texttt{true} en el núcleo de Lean~4 mediante \texttt{decide}. Por conjunción sobre \texttt{branchCases}, dada cualquier fila $ab \in \mathrm{branchRows}(ch, \mathrm{isAI})$, el predicado \texttt{rowOK ab} se cumple de manera incondicional.
+
+\section{Paso 3: Motor 2 — Ortogonalidad primitiva y exclusión infinita para todo $a \ge 1$}
+
+\textbf{Lema (invarianza de norma por ortogonalidad primitiva).}
+\emph{Sean $u, v, X, Y \in \mathbb{Z}$ con $\gcd(u, v) = 1$, $\gcd(X, Y) = 1$ y $u X + v Y = 0$. Entonces $X^2 + Y^2 = u^2 + v^2$.}
+
+\emph{Demostración.} Por la identidad de Bézout para $\gcd(u, v) = 1$, existen $m, n \in \mathbb{Z}$ con $u m + v n = 1$. Definimos $t = m Y - n X \in \mathbb{Z}$. Multiplicando $u X + v Y = 0$ por $m$ y restando $X(u m + v n) = X$, obtenemos:
+\[
+  -v t = -v(m Y - n X) = -m (v Y) + n v X = m(u X) + n v X = X(u m + v n) = X.
+\]
+Simétricamente, multiplicando $u X + v Y = 0$ por $n$ y restando $Y(u m + v n) = Y$, resulta $Y = u t$. Aplicando ahora Bézout a $\gcd(X, Y) = 1$, existen $A, B \in \mathbb{Z}$ con $X A + Y B = 1$. Sustituyendo $X = -v t$ e $Y = u t$ queda $t (-v A + u B) = 1$, de donde $t^2 (-v A + u B)^2 = 1$. Como $t^2 \ge 0$ en $\mathbb{Z}$, necesariamente $t^2 = 1$. Finalmente:
+\[
+  X^2 + Y^2 = (-v t)^2 + (u t)^2 = (u^2 + v^2) t^2 = u^2 + v^2.
+\]
+
+\textbf{Conclusión para todo $a \ge 1$.}
+Supóngase que existe un par primitivo $(X, Y)$ con $X^2 + Y^2 = 5^{4a}$ ($a \ge 1$) y una fila $ab = (\alpha, \beta) \in \mathrm{branchRows}(ch, \mathrm{isAI})$ tal que $\alpha X + \beta Y = 0$. Por el Teorema~\#250, $\alpha = g u$, $\beta = g v$ con $g \neq 0$, $\gcd(u, v) = 1$ y $(u^2 + v^2) \bmod 625 \neq 0$. Entonces $g(u X + v Y) = 0 \implies u X + v Y = 0$, y el lema anterior da $u^2 + v^2 = X^2 + Y^2 = 5^{4a}$. Pero para $a \ge 1$, $4a = 4 + 4(a - 1)$, luego $5^{4a} = 625 \cdot 5^{4(a-1)}$ es múltiplo de $625$, lo que contradice $(u^2 + v^2) \bmod 625 \neq 0$.
+
+\section{Paso 4: Motor 3 — Necesidad de las hipótesis y auditoría 5-libre}
+
+\begin{enumerate}
+  \item \textbf{Omisión de $a \ge 1$:} en $(ch, \mathrm{isAI}) = (5, \mathrm{true})$, la primera fila reducida es $(0, -1)$. Para $a = 0$, $(X, Y) = (1, 0)$ cumple $\gcd(1, 0) = 1$, $1^2 + 0^2 = 1 = 5^{4\cdot 0}$ y $0 \cdot 1 + (-1) \cdot 0 = 0$. Por tanto la hipótesis $a \ge 1$ es indispensable.
+  \item \textbf{Omisión de $\gcd(X, Y) = 1$:} para $a = 1$, el par $(X, Y) = (25, 0)$ tiene $\gcd(25, 0) = 25 \neq 1$, satisface $25^2 + 0^2 = 625 = 5^{4\cdot 1}$ y también cumple $0 \cdot 25 + (-1) \cdot 0 = 0$. Luego la primitividad es indispensable.
+  \item \textbf{Auditoría 5-libre:} los 11 enteros de \texttt{branchFreeValues} en los seis bloques ($1$, $15\,966\,847\,845\,338\,161$, $30\,000\,259\,274\,522\,161$, $986\,927\,644\,836\,289$, $5\,520\,531\,981\,362\,161$, $55\,713\,107\,473$, $163\,223\,811\,622\,321$, $975\,401\,732\,037\,889$, $4\,955\,762\,254\,240\,561$, $424\,422\,769$, $514\,985\,269$) terminan todos en $1, 3$ o $9$, verificando $n \bmod 5 \neq 0$.
+\end{enumerate}
+
+\section{Paso 5: Motor 4 — Verificación explícita de los seis testigos representativos}
+
+Para la orientación $(e, f, sg) = (\mathrm{false}, \mathrm{false}, 1)$ en cada bloque, la evaluación entera exacta produce:
+\begin{itemize}
+  \item $(5, \mathrm{BR})$: $g = 1$, $(u, v) = (-118\,558\,440, -126\,270\,169)$, $(u^2 + v^2) \bmod 625 = 286 \neq 0$.
+  \item $(5, \mathrm{AI})$: $g = 169\,721\,888$, $(u, v) = (0, -1)$, $(u^2 + v^2) \bmod 625 = 1 \neq 0$.
+  \item $(17, \mathrm{BR})$: $g = 8$, $(u, v) = (-7\,112\,175, -10\,613\,236)$, $(u^2 + v^2) \bmod 625 = 446 \neq 0$.
+  \item $(17, \mathrm{AI})$: $g = 7$, $(u, v) = (-8\,808\,720, -30\,155\,167)$, $(u^2 + v^2) \bmod 625 = 39 \neq 0$.
+  \item $(661, \mathrm{BR})$: $g = 4\,624$, $(u, v) = (-13\,335, -18\,362)$, $(u^2 + v^2) \bmod 625 = 269 \neq 0$.
+  \item $(661, \mathrm{AI})$: $g = 7$, $(u, v) = (-8\,128\,200, -30\,155\,167)$, $(u^2 + v^2) \bmod 625 = 389 \neq 0$.
+\end{itemize}
+
+\section{Paso 6: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+
+El paquete Lean~4 está sincronizado mediante \texttt{lakefile.lean}, \texttt{lake-manifest.json} (paquete \texttt{«Teorema250CertificadoFilasRamas5a17661»}, Mathlib \texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}) y \texttt{lean-toolchain} (\texttt{v4.36.0}):
+\begin{itemize}
+  \item \texttt{Teorema250CertificadoFilasRamas5a17661.lean}: extracto puro de \texttt{branch\_row\_ok}, \texttt{EXIT\_CODE = 0}, axiomas \texttt{[propext, Quot.sound]}.
+  \item \texttt{Teorema250CertificadoFilasRamas5a17661Verificado.lean}: certifica los cuatro motores y \texttt{teorema\_250\_maestro\_certificado\_filas\_ramas\_5a\_17\_661}, con \texttt{EXIT\_CODE = 0}, \texttt{0 sorry}, \texttt{0 sorryAx}, \texttt{0 native\_decide} y \texttt{LEAN\_ACTIVOS\_FIN = 0}, sobre axiomas estándar (\texttt{[propext]}, \texttt{[propext, Quot.sound]} o \texttt{[propext, Classical.choice, Quot.sound]}).
+\end{itemize}
+
+\medskip
+\noindent\textbf{Cierre explícito de alcance.}
+Quedan demostrados y certificados el Teorema~\#250 y la exclusión infinita de las 48 filas de ramas BR/AI en la familia $L = 5^a \cdot 17 \cdot 661$ ($a \ge 1$). El cierre global de $N_3$ y el problema general $9/9$ ($\omega(E) \ge 4$) permanecen explícitamente abiertos.
+
+\end{document}

@@ -1,0 +1,129 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\setlength{\textwidth}{163mm}
+\setlength{\oddsidemargin}{-1.9mm}
+\setlength{\topmargin}{-15mm}
+\setlength{\textheight}{247mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\tablename}{Tabla}
+
+\title{\textbf{Certificado 5-ádico de las 48 filas de ramas BR/AI y exclusión infinita en la familia triprima $L = 5^a \cdot 17 \cdot 661$ ($a \ge 1$)}\\[4pt]
+\large Teorema \#250 del Índice Maestro de MILO (\texttt{branch\_row\_ok})}
+\author{Guillermo Antonio Rojas Avilés\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+\date{11 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+En el problema del cuadrado mágico $3\times 3$ de cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, ocho sumas mágicas iguales a $3E$, nueve entradas distintas y primitivas), establecemos y certificamos formalmente en Lean~4.36.0 + Mathlib el Teorema~\#250 del Índice Maestro de MILO (\texttt{branch\_row\_ok}), correspondiente al Bloque~2 del Código~\#1 sobre la familia infinita de centros triprimos $E = L^2$ con $L = 5^a \cdot 17 \cdot 661$ ($a \ge 1$) en el Nivel~3 ($N_3$). Demostramos que las 48 filas de relaciones lineales de ramas BR y AI repartidas en los seis bloques de cambio primo $ch \in \{5, 17, 661\}$ poseen divisor común no nulo, reducción primitiva $(u, v)$ con $\gcd(u, v) = 1$ y obstrucción 5-ádica exacta $u^2 + v^2 \not\equiv 0 \pmod{625}$. Acoplado con la invarianza de norma bajo ortogonalidad primitiva y la divisibilidad $625 \mid 5^{4a}$ para todo $a \ge 1$, esto excluye incondicionalmente las 48 filas para los infinitos exponentes $a \ge 1$. Verificamos además la necesidad estricta de las hipótesis $a \ge 1$ y $\gcd(X, Y) = 1$ mediante contraejemplos explícitos y presentamos los seis testigos representativos reducidos. Toda la demostración compila en serie en Lean~4.36.0 sin \texttt{sorry}, sin \texttt{sorryAx}, sin \texttt{native\_decide} y exclusivamente sobre axiomas estándar.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrado mágico de cuadrados $3\times 3$, dominio estrictamente positivo, Nivel~3 ($N_3$), familia $L = 5^a \cdot 17 \cdot 661$, obstrucción 5-ádica módulo $625$, ortogonalidad primitiva, verificación formal en Lean~4.
+
+\section{Introducción y alcance del resultado}
+
+El problema del cuadrado mágico $3\times 3$ de cuadrados perfectos consiste en decidir la existencia de nueve enteros positivos distintos $z_1^2, \dots, z_9^2$ ($+z_i^2 > 0$, $z_i \in \mathbb{Z}_{>0}$, $\gcd(z_1,\dots,z_9) = 1$) dispuestos en una matriz $3\times 3$ cuyas tres filas, tres columnas y dos diagonales sumen todas $3E$, con centro $E = z_5^2$. Las contribuciones de referencia ---Bremner~\cite{bremner1999}, Cain~\cite{cain2022}, Rome--Yamagishi~\cite{romeyamagishi2023} y Auel--Singer~\cite{auelsinger2024}--- ponen de manifiesto la rigidez aritmética del sistema $9/9$.
+
+En la estrategia del proyecto MILO, los niveles $N_1$ ($\omega(E) = 1$) y $N_2$ ($\omega(E) = 2$, centros biprimos) han quedado cerrados incondicionalmente. En el Nivel~3 ($N_3$, centros triprimos $E = p^{2a} q^{2b} r^{2c}$), el Código~\#1 analiza la familia infinita $L = 5^a \cdot 17 \cdot 661$ ($a \ge 1$). El Teorema~\#250 (\texttt{branch\_row\_ok}, Bloque~2~\cite{formaln3}) certifica la obstrucción 5-ádica uniforme de las 48 filas de ramas particulares BR y AI en los tres cambios primos $ch \in \{5, 17, 661\}$.
+
+\medskip
+\noindent\textbf{Teorema \#250 (MILO, \texttt{branch\_row\_ok}) y extensión estructural.}
+\emph{Sean $q_{\mathrm{Exact}} = (1, 4)^4 = (161, -240)$, $r_{\mathrm{Exact}} = (6, 25)^4 = (256\,921, -353\,400)$ en $\mathbb{Z}[i]$ y $N = 17^2 \cdot 661^2 = 126\,270\,169$. Para cada uno de los seis bloques $(ch, \mathrm{isAI}) \in \{(5,\mathrm{BR}), (5,\mathrm{AI}), (17,\mathrm{BR}), (17,\mathrm{AI}), (661,\mathrm{BR}), (661,\mathrm{AI})\}$ y cada una de las 8 filas $ab = (\alpha, \beta) \in \mathrm{branchRows}(ch, \mathrm{isAI})$ (48 filas en total):
+\begin{enumerate}
+  \item $g = \gcd(\alpha, \beta) \neq 0$, con reducción primitiva $(u, v) = (\alpha/g, \beta/g)$ que cumple $\alpha = g u$, $\beta = g v$ y $\gcd(u, v) = 1$.
+  \item Se verifica la obstrucción 5-ádica exacta $u^2 + v^2 \not\equiv 0 \pmod{625}$.
+  \item En consecuencia, para todo entero $a \ge 1$ y todo par primitivo $(X, Y) \in \mathbb{Z}^2$ con $X^2 + Y^2 = 5^{4a}$, la ecuación ortogonal $\alpha X + \beta Y = 0$ es imposible.
+\end{enumerate}}
+
+\medskip
+\noindent\textbf{Delimitación honesta del alcance.}
+Este resultado certifica incondicionalmente el Teorema~\#250 y cierra las 48 filas de ramas BR/AI para toda la familia infinita $L = 5^a \cdot 17 \cdot 661$ ($a \ge 1$) en $N_3$. No cierra por sí solo la totalidad de $N_3$ (donde permanecen abiertos frentes en $c = 1$ y residuos de $c = 2$ fuera de $G^2 < P$) ni el problema general $9/9$ para $\omega(E) \ge 4$, ambos explícitamente abiertos.
+
+\section{Arquitectura de las 48 filas y puente de ortogonalidad primitiva}
+
+En el anillo $\mathbb{Z}[i]$, los factores primos $17 = 1^2 + 4^2$ y $661 = 6^2 + 25^2$ determinan las potencias cuartas exactas
+\[
+  q_{\mathrm{Exact}} = (1 + 4i)^4 = 161 - 240i, \qquad r_{\mathrm{Exact}} = (6 + 25i)^4 = 256\,921 - 353\,400i,
+\]
+cuyas normas gaussianas son $N(q_{\mathrm{Exact}}) = 17^4 = 83\,521$ y $N(r_{\mathrm{Exact}}) = 661^4 = 190\,899\,960\,241$, con producto de cuadrados $N = 17^2 \cdot 661^2 = 126\,270\,169$ (Motor~1). Al variar las orientaciones $(e, f) \in \{\mathrm{false}, \mathrm{true}\}^2$ y el signo $sg \in \{1, -1\}$, cada uno de los seis bloques $(ch, \mathrm{isAI})$ genera exactamente 8 filas $(\alpha, \beta) = (v_1, v_2 - sg \cdot N)$, totalizando $6 \times 8 = 48$ filas.
+
+El mecanismo de exclusión infinita (Motor~2) reposa en un lema puro de ortogonalidad primitiva en $\mathbb{Z}^2$: si $\gcd(u, v) = 1$, $\gcd(X, Y) = 1$ y $u X + v Y = 0$, las identidades de Bézout $u m + v n = 1$ y $X A + Y B = 1$ producen $X = -v t$, $Y = u t$ con $t^2 = 1$, de donde
+\begin{equation}\label{eq:norma_primitiva}
+  X^2 + Y^2 = u^2 + v^2.
+\end{equation}
+Para cualquier fila $(\alpha, \beta) = (g u, g v)$ con $g \neq 0$, la relación $\alpha X + \beta Y = 0$ implica $g(u X + v Y) = 0$ y, por integridad de $\mathbb{Z}$, $u X + v Y = 0$. Si además $(X, Y)$ representa la componente 5-ádica primitiva $X^2 + Y^2 = 5^{4a}$ con $a \ge 1$, entonces $625 = 5^4 \mid 5^{4a}$, lo que obliga a $u^2 + v^2 \equiv 0 \pmod{625}$, en contradicción directa con el Teorema~\#250.
+
+\section{Necesidad de hipótesis y testigos de los seis bloques}
+
+El Motor~3 demuestra que ninguna de las dos hipótesis aritméticas puede relajarse:
+\begin{itemize}
+  \item \textbf{Necesidad de $a \ge 1$:} en el bloque $(5, \mathrm{AI})$, la fila reducida es $(0, -1)$ de norma $1$. Para $a = 0$, el par primitivo $(X, Y) = (1, 0)$ satisface $X^2 + Y^2 = 5^{4\cdot 0} = 1$ y $0\cdot 1 + (-1)\cdot 0 = 0$.
+  \item \textbf{Necesidad de $\gcd(X, Y) = 1$:} para $a = 1$, el par no primitivo $(X, Y) = (25, 0)$ (con $\gcd(25, 0) = 25 \neq 1$) satisface $X^2 + Y^2 = 5^4 = 625$ y es igualmente ortogonal a $(0, -1)$.
+\end{itemize}
+Asimismo, los 11 valores libres de 5 tabulados en \texttt{branchFreeValues} cumplen todos $n \not\equiv 0 \pmod 5$. La Tabla~\ref{tab:bloques} resume la primera fila reducida de cada bloque certificada en el Motor~4.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\begin{tabular}{|c|r|c|r|r|}
+\hline
+Bloque $(ch, \mathrm{tipo})$ & $g = \gcd(\alpha,\beta)$ & Fila reducida $(u, v)$ & $(u^2+v^2) \bmod 625$ & Parte 5-libre \\
+\hline
+$(5, \mathrm{BR})$ & $1$ & $(-118\,558\,440,\; -126\,270\,169)$ & $286$ & $30\,000\,259\,274\,522\,161$ \\
+$(5, \mathrm{AI})$ & $169\,721\,888$ & $(0,\; -1)$ & $1$ & $1$ \\
+$(17, \mathrm{BR})$ & $8$ & $(-7\,112\,175,\; -10\,613\,236)$ & $446$ & $163\,223\,811\,622\,321$ \\
+$(17, \mathrm{AI})$ & $7$ & $(-8\,808\,720,\; -30\,155\,167)$ & $39$ & $986\,927\,644\,836\,289$ \\
+$(661, \mathrm{BR})$ & $4\,624$ & $(-13\,335,\; -18\,362)$ & $269$ & $514\,985\,269$ \\
+$(661, \mathrm{AI})$ & $7$ & $(-8\,128\,200,\; -30\,155\,167)$ & $389$ & $975\,401\,732\,037\,889$ \\
+\hline
+\end{tabular}
+\caption{Testigos representativos exactos de los 6 bloques certificados en el Motor~4.}
+\label{tab:bloques}
+\end{table}
+
+\section{Verificación formal en Lean 4.36.0 + Mathlib}
+
+Los módulos \texttt{Teorema250CertificadoFilasRamas5a17661.lean} y \texttt{Teorema250CertificadoFilasRamas5a17661Verificado.lean} compilaron en serie (\texttt{LEAN\_NUM\_THREADS=1}, \texttt{-j 1}) con Lean~4.36.0 y Mathlib (\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}), logrando \texttt{EXIT\_CODE = 0}, \texttt{0 sorry}, \texttt{0 sorryAx}, \texttt{0 native\_decide} y \texttt{LEAN\_ACTIVOS\_FIN = 0}. La Tabla~\ref{tab:lean} detalla las seis declaraciones verificadas.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\begin{tabular}{|l|l|l|}
+\hline
+Declaración Lean 4 & Contenido matemático & Axiomas (\texttt{\#print axioms}) \\
+\hline
+\texttt{branch\_row\_ok} & Teorema \#250 (extracto puro) & \texttt{[propext, Quot.sound]} \\
+\texttt{cobertura\_y\_conteo\_48\_filas\_ramas\_250} & Motor 1 (48 filas y normas) & \texttt{[propext]} \\
+\texttt{puente\_ortogonalidad\_y\_exclusion\_infinita\_250} & Motor 2 (exclusión $\forall a \ge 1$) & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{necesidad\_hipotesis\_y\_obstruccion\_625\_250} & Motor 3 (contraejemplos y 5-libre) & \texttt{[propext, Quot.sound]} \\
+\texttt{testigos\_representativos\_6\_bloques\_250} & Motor 4 (6 testigos mod 625) & \texttt{[propext]} \\
+\texttt{teorema\_250\_maestro\_certificado\_filas\_ramas\_5a\_17\_661} & Teorema Maestro integrado & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\hline
+\end{tabular}
+\caption{Correspondencia formal y auditoría de axiomas en Lean~4.36.0 + Mathlib.}
+\label{tab:lean}
+\end{table}
+
+La demostración detallada paso a paso figura en el documento adjunto~\cite{demostracion250}.
+
+\begin{thebibliography}{9}
+\bibitem{bremner1999} A.~Bremner, \emph{On squares of squares}, Acta Arithmetica \textbf{88} (1999), 289--297.
+\bibitem{cain2022} R.~Cain, \emph{The $3\times 3$ magic square of squares problem}, Notas de investigación, 2022.
+\bibitem{romeyamagishi2023} N.~Rome y S.~Yamagishi, \emph{On the $3\times 3$ magic square of squares problem}, Preprint arXiv, 2023.
+\bibitem{auelsinger2024} A.~Auel y J.~Singer, \emph{Magic squares of squares and elliptic surfaces}, Preprint, 2024.
+\bibitem{formaln3} G.~A.~Rojas Avilés (MILO), \emph{Codigo01\_MILO661\_Bloque2\_C34\_Coeficientes\_Ramas.lean}, líneas 220--228, archivo interno en \texttt{FORMAL\_N3/}, 2026.
+\bibitem{demostracion250} G.~A.~Rojas Avilés (MILO), \emph{Demostración completa del Teorema \#250 de MILO}, documento adjunto \texttt{Demostracion\_Completa\_Teorema\_250.pdf}, Honda, Tolima, 2026.
+\end{thebibliography}
+
+\end{document}
